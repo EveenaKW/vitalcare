@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VitalCare Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #081b2f, #0f3558);
+      color: #eaf2fb;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8,27,47,0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+
+    .auth-buttons a {
+      margin-left: 15px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #1b6cff, #4da3ff);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    main {
+      padding: 60px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      transition: 0.3s ease;
+      text-decoration: none;
+      color: #eaf2fb;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(77,163,255,0.5);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      opacity: 0.8;
+      background: rgba(8,27,47,0.7);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>VitalCare Dashboard</h1>
+  <div class="auth-buttons">
+    <a href="index.html">Home</a>
+    <a href="login.html">Logout</a>
+  </div>
+</header>
+
+<main>
+
+  <a href="next-step.html" class="card">
+    <h3> Home / Dashboard</h3>
+    <p>Main overview of your account.</p>
+  </a>
+
+  <a href="book-delivery.html" class="card">
+    <h3> Book Delivery</h3>
+    <p>Order medicines instantly.</p>
+  </a>
+
+  <a href="prescription.html" class="card">
+    <h3> Prescription Upload</h3>
+    <p>Upload & verify prescriptions.</p>
+  </a>
+
+  <a href="delivery-options.html" class="card">
+    <h3> Delivery Options</h3>
+    <p>Select drone or scheduled delivery.</p>
+  </a>
+
+  <a href="track-drone.html" class="card">
+    <h3> Track Drone</h3>
+    <p>Live tracking of delivery drone.</p>
+  </a>
+
+  <a href="payment.html" class="card">
+    <h3> Payment</h3>
+    <p>Secure payment processing.</p>
+  </a>
+
+  <a href="notifications.html" class="card">
+    <h3> Notifications</h3>
+    <p>Order & delivery alerts.</p>
+  </a>
+
+  <a href="order-history.html" class="card">
+    <h3> Order History</h3>
+    <p>View previous orders.</p>
+  </a>
+
+</main>
+
+<footer>
+  © 2025 VitalCare · Smarter Access to Life-Saving Medicines
+</footer>
+
+</body>
+</html>

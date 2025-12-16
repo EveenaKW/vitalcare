@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Delivery | VitalCare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #081b2f, #0f3558);
+      color: #eaf2fb;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 8%;
+      background: rgba(8,27,47,0.7);
+      backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+
+    header a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 10px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: #d0d9e6;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1b6cff, #4da3ff);
+      color: #fff;
+      transition: 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(77,163,255,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Book Medicine Delivery</h1>
+  <a href="next-step.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+  <!-- 1️⃣ PATIENT DETAILS -->
+  <div class="section">
+    <h2>Patient Details</h2>
+    <div class="grid">
+      <div>
+        <label>Patient Name</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>Age</label>
+        <input type="number">
+      </div>
+      <div>
+        <label>Gender</label>
+        <select>
+          <option>Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Relationship</label>
+        <select>
+          <option>Self</option>
+          <option>Parent</option>
+          <option>Child</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2️⃣ MEDICINE SELECTION -->
+  <div class="section">
+    <h2>Medicine Selection</h2>
+    <div class="grid">
+      <div>
+        <label>Medicine Name</label>
+        <input type="text" placeholder="Search medicine">
+      </div>
+      <div>
+        <label>Category</label>
+        <select>
+          <option>Emergency</option>
+          <option>Chronic</option>
+          <option>OTC</option>
+        </select>
+      </div>
+      <div>
+        <label>Dosage</label>
+        <input type="text" placeholder="e.g. 500 mg">
+      </div>
+      <div>
+        <label>Quantity</label>
+        <input type="number">
+      </div>
+      <div>
+        <label>Frequency (optional)</label>
+        <input type="text" placeholder="e.g. Twice daily">
+      </div>
+      <div>
+        <label>Accept Alternative Medicine?</label>
+        <select>
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3️⃣ DELIVERY ADDRESS -->
+  <div class="section">
+    <h2>Delivery Address</h2>
+    <div class="grid">
+      <div>
+        <label>Address Line 1</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>Address Line 2</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>City / Area</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>PIN Code</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>Landmark</label>
+        <input type="text">
+      </div>
+      <div>
+        <label>GPS Location</label>
+        <input type="text" placeholder="Auto / Manual">
+      </div>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="goNext()">
+    Proceed to Delivery Options →
+  </button>
+
+</div>
+
+<footer>
+  © 2025 VitalCare · Smarter Access to Life-Saving Medicines
+</footer>
+
+<script>
+  function goNext() {
+    window.location.href = "delivery-options.html";
+  }
+</script>
+
+</body>
+</html>

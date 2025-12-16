@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Delivery Options | VitalCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #0f3558, #081b2f);
+  color: #eaf2fb;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 8%;
+  background: rgba(8,27,47,0.85);
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+header a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 55px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+}
+
+.card h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  opacity: 0.85;
+  margin-bottom: 40px;
+}
+
+/* Delivery options */
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.option {
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 22px;
+  padding: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.option:hover {
+  border-color: #4da3ff;
+}
+
+.option.active {
+  border-color: #4da3ff;
+  background: rgba(77,163,255,0.15);
+}
+
+.option h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.option span {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Address */
+.address {
+  margin-top: 30px;
+}
+
+.address h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.address textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  font-family: 'Inter';
+  font-size: 14px;
+  resize: none;
+}
+
+/* Actions */
+.actions {
+  margin-top: 45px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  padding: 14px 40px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1b6cff, #4da3ff);
+  color: white;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 35px rgba(77,163,255,0.6);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>VitalCare</h1>
+  <a href="book-delivery.html">← Back</a>
+</header>
+
+<div class="wrapper">
+  <div class="card">
+
+    <h2>Select Delivery Options</h2>
+    <p>Choose the delivery method that best suits your needs.</p>
+
+    <div class="options">
+      <div class="option" onclick="selectOption(this,'Emergency Drone')">
+        <h3>🚨 Emergency Drone</h3>
+        <span>15–30 minutes</span>
+      </div>
+
+      <div class="option" onclick="selectOption(this,'Standard Drone')">
+        <h3>🚁 Standard Drone</h3>
+        <span>1–2 hours</span>
+      </div>
+
+      <div class="option" onclick="selectOption(this,'Scheduled Delivery')">
+        <h3>📅 Scheduled Delivery</h3>
+        <span>Later time</span>
+      </div>
+    </div>
+
+    <div class="address">
+      <h3>Delivery Address</h3>
+      <textarea id="address" rows="4" placeholder="Enter full address with landmark"></textarea>
+    </div>
+
+    <div class="actions">
+      <button onclick="goNext()">Continue →</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2025 VitalCare · Smarter Access to Life-Saving Medicines
+</footer>
+
+<script>
+let selectedMode = null;
+
+function selectOption(el, mode) {
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  selectedMode = mode;
+}
+
+function goNext() {
+  const address = document.getElementById('address').value.trim();
+
+  if (!selectedMode) {
+    alert('Please select a delivery option');
+    return;
+  }
+
+  if (!address) {
+    alert('Please enter delivery address');
+    return;
+  }
+
+  alert(
+    "Delivery Selected:\\n" +
+    "Mode: " + selectedMode + "\\n" +
+    "Address: " + address
+  );
+
+  // FORCE NAVIGATION (guaranteed)
+  window.location.assign("payment.html");
+}
+</script>
+
+</body>
+</html>

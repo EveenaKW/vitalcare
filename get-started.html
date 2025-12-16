@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started | VitalCare</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #081b2f, #0f3558);
+      color: #eaf2fb;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    nav {
+      padding: 20px 8%;
+      background: rgba(8,27,47,0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    header {
+      padding: 100px 8% 60px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    section {
+      padding: 60px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* NEXT BUTTON */
+    .next-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #1b6cff, #4da3ff);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(77,163,255,0.45);
+      transition: 0.3s ease;
+      text-decoration: none;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 45px rgba(77,163,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 40px;
+      }
+      .next-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← Back to Home</a>
+</nav>
+
+<header>
+  <h1>Get Started with VitalCare</h1>
+  <p>
+    VitalCare makes life-saving medicines accessible anytime through
+    smart vending machines and rapid drone delivery.
+  </p>
+</header>
+
+<section>
+  <div class="card">
+    <h3>Step 1: Choose Medicine</h3>
+    <p>
+      Search and select required medicines using the VitalCare platform.
+      Emergency and essential medicines are prioritized.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Prescription Verification</h3>
+    <p>
+      Upload prescription securely (if required). Our system ensures
+      compliance with healthcare regulations.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Smart Delivery</h3>
+    <p>
+      Receive medicines via nearby smart vending machines or
+      drone delivery based on urgency and location.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Track & Receive</h3>
+    <p>
+      Track your order in real time and receive confirmation once
+      medicines are delivered safely.
+    </p>
+  </div>
+</section>
+
+<!-- NEXT BUTTON -->
+<a href="next-step.html" class="next-btn">Next →</a>
+
+<footer>
+  © 2025 VitalCare · Smarter Access to Life-Saving Medicines
+</footer>
+
+</body>
+</html>

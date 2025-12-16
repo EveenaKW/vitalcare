@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | VitalCare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #081b2f, #0f3558);
+      color: #eaf2fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-container {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .signup-container h1 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .signup-container input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border-radius: 15px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .signup-container input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .signup-container button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #1b6cff, #4da3ff);
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .signup-container button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(77,163,255,0.5);
+    }
+
+    .signup-container a {
+      display: block;
+      margin-top: 20px;
+      color: #4da3ff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .signup-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h1>Sign Up for VitalCare</h1>
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <a href="login.html">Already have an account? Login</a>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById('signupForm');
+
+    signupForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      // Store credentials in localStorage (demo purpose only)
+      localStorage.setItem('vc_username', username);
+      localStorage.setItem('vc_email', email);
+      localStorage.setItem('vc_password', password);
+
+      alert('Sign Up Successful! You can now log in.');
+      window.location.href = 'login.html'; // redirect to login page
+    });
+  </script>
+
+</body>
+</html>

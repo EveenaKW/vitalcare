@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Track Drone Location</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f3558;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+    }
+
+    #map {
+      height: 75vh;
+      width: 100%;
+    }
+
+    .status {
+      padding: 15px;
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2> Live Drone Tracking</h2>
+  <p>Your medicine is on the way</p>
+</header>
+
+<div id="map"></div>
+
+<div class="status" id="status">
+  Drone Status: <b>Dispatched</b><br/>
+  Current Location: <span id="coords"></span>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  // Initial drone location (example: Kochi, India)
+  let droneLat = 9.9312;
+  let droneLng = 76.2673;
+
+  // Destination location
+  const destination = [9.9355, 76.2708];
+
+  // Create map
+  const map = L.map("map").setView([droneLat, droneLng], 14);
+
+  // Map tiles
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors"
+  }).addTo(map);
+
+  // Drone marker
+  const droneMarker = L.marker([droneLat, droneLng])
+    .addTo(map)
+    .bindPopup(" Drone Location")
+    .openPopup();
+
+  // Destination marker
+  L.marker(destination)
+    .addTo(map)
+    .bindPopup("📍 Delivery Location");
+
+  // Update coordinates display
+  function updateCoords() {
+    document.getElementById("coords").innerText =
+      droneLat.toFixed(5) + ", " + droneLng.toFixed(5);
+  }
+
+  updateCoords();
+
+  // Simulate drone movement
+  const moveDrone = setInterval(() => {
+    droneLat += 0.00015;
+    droneLng += 0.00015;
+
+    droneMarker.setLatLng([droneLat, droneLng]);
+    map.panTo([droneLat, droneLng]);
+    updateCoords();
+
+    // Stop when destination reached
+    if (
+      Math.abs(droneLat - destination[0]) < 0.0003 &&
+      Math.abs(droneLng - destination[1]) < 0.0003
+    ) {
+      clearInterval(moveDrone);
+      document.getElementById("status").innerHTML =
+        "✅ <b>Medicine Delivered Successfully</b>";
+    }
+  }, 2000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalCare</title>
+
+  <!-- Google Font -->
+  <link href="https://www.vecteezy.com/free-vector/medical-plus-logo">
+
+  <style>
+    :root {
+      --primary: #0a2a43;
+      --secondary: #1b6cff;
+      --accent: #4da3ff;
+      --bg-glass: rgba(255,255,255,0.08);
+      --text-light: #eaf2fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #081b2f, #0f3558);
+      color: var(--text-light);
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(8,27,47,0.6);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo-tagline {
+      font-size: 11px;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      margin-left: 30px;
+      color: #dbe9f7;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      background:
+        linear-gradient(135deg, rgba(8,27,47,0.9), rgba(15,53,88,0.9)),
+        url('https://images.unsplash.com/photo-1587370560942-ad2a04eabb6d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h1 {
+      font-size: 10vw; /* responsive size */
+      font-weight: 800;
+      margin-bottom: 25px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 650px;
+      opacity: 0.9;
+      margin-bottom: 35px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: white;
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(77,163,255,0.45);
+      transition: 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 45px rgba(77,163,255,0.6);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(77,163,255,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(8,27,47,0.6);
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    
+        <div class="logo-title">VitalCare</div> <br>
+        
+      
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home">
+    <div class="hero">
+      <h1>VitalCare</h1>
+      <p>
+        HealthCare on Time<br/>
+        <span style="font-size:16px;">24×7 smart vending & drone-based healthcare delivery</span>
+      </p>
+      <a href="get-started.html" class="cta">Get Started</a>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2 class="section-title">Features</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Smart Vending Machines</h3>
+        <p>IoT-enabled vending units that securely dispense medicines anytime.</p>
+      </div>
+      <div class="card">
+        <h3>Drone Medicine Delivery</h3>
+        <p>Rapid aerial delivery for emergencies and remote locations.</p>
+      </div>
+      <div class="card">
+        <h3>24×7 Availability</h3>
+        <p>Access essential medicines beyond pharmacy hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solutions">
+    <h2 class="section-title">Solutions</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Hospitals & Clinics</h3>
+        <p>Improved emergency preparedness and faster medicine access.</p>
+      </div>
+      <div class="card">
+        <h3>Rural Healthcare</h3>
+        <p>Drone-powered delivery for underserved and remote areas.</p>
+      </div>
+      <div class="card">
+        <h3>Emergency Response</h3>
+        <p>Critical medicine delivery during disasters and night emergencies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Get in Touch</h3>
+        <p>Email: support@vitalcare.in</p>
+        <p>Phone: +91-XXXXXXXXXX</p>
+        <p>Location: India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 VitalCare · Healthcare Innovation
+  </footer>
+
+</body>
+</html>
